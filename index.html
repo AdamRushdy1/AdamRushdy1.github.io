@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Rushdy - Engineering Portfolio</title>
+<meta name="description" content="Adam Rushdy, Purdue Aeronautical & Astronautical Engineering. Aircraft design, aerodynamics, flight mechanics and aerospace systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000;
+  --surface:#121212;
+  --line:#2a2a2a;
+  --text:#f2f2f2;
+  --muted:#a8a8a8;
+  --white:#fff;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.prose{max-width:68ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-weight:700;text-decoration:none;font-size:1.05rem}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.95rem;font-weight:500}
+nav ul a:hover{color:var(--white)}
+
+/* hero */
+.hero{padding:96px 0 72px;border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.8rem,8vw,5.5rem);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0 0 20px}
+.hero .role{font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--white);font-weight:600;margin:0 0 20px}
+.hero p.bio{color:var(--muted);margin:0 0 36px;font-size:1.1rem}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600;font-size:.98rem;background:transparent;color:var(--text)}
+.btn:hover{border-color:var(--white)}
+.btn.primary{background:var(--white);color:#000;border-color:var(--white)}
+.btn.primary:hover{background:#d9d9d9}
+
+/* sections */
+section{padding:80px 0}
+h2.section-title{font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.02em;margin:0 0 48px;font-weight:700}
+
+/* featured projects */
+.project{padding:56px 0;border-top:1px solid var(--line)}
+.project:first-of-type{border-top:0;padding-top:0}
+.meta{color:var(--muted);font-size:.95rem;margin:0 0 8px}
+.project h3{font-size:clamp(1.6rem,3.4vw,2.1rem);letter-spacing:-.02em;line-height:1.2;margin:0 0 14px;font-weight:700}
+.summary{font-size:1.15rem;color:var(--text);margin:0 0 32px}
+.hero-img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;margin:0 0 32px;background:var(--surface)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 32px}
+.stat{background:var(--surface);padding:18px 20px}
+.stat b{display:block;font-size:1.6rem;line-height:1.2;font-weight:700;color:var(--white);letter-spacing:-.01em}
+.stat span{font-size:.88rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 32px}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.88rem;color:var(--muted)}
+.project h4{font-size:1.1rem;margin:0 0 12px;font-weight:700}
+.project p{margin:0 0 1.1em}
+.project p,.project ul.findings{color:#d4d4d4}
+ul.findings{padding-left:1.2em;margin:0 0 1.2em}
+ul.findings li{margin-bottom:.6em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:36px}
+.gallery a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.gallery a:hover{border-color:var(--white)}
+.gallery.contain img{object-fit:contain;background:#000}
+.repo{display:inline-block;margin-top:8px;font-weight:600;border-bottom:1px solid var(--muted);text-decoration:none;padding-bottom:2px}
+.repo:hover{border-color:var(--white)}
+.note{color:var(--muted);font-size:.95rem}
+
+/* additional projects */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.card h3{font-size:1.2rem;margin:0 0 6px;line-height:1.3}
+.card .meta{margin-bottom:14px}
+.card p{margin:0 0 18px;color:#d4d4d4;font-size:1rem;line-height:1.65}
+.card .tags{margin:0}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
+.skills h3{font-size:1.1rem;margin:0 0 14px}
+.skills .tags{margin:0}
+.skills .tags li{color:var(--text)}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.92rem}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .hero{padding:64px 0 52px}
+  section{padding:56px 0}
+  nav ul{gap:18px}
+  .card{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Adam Rushdy</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#more">More work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="mailto:adrushdy@gmail.com">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Adam Rushdy</h1>
+    <p class="role">Aeronautical &amp; Astronautical Engineering at Purdue University</p>
+    <p class="bio prose">Purdue AAE student with interests in aircraft design, aerospace structures, aerodynamics, and aerospace systems engineering. I apply engineering principles to the development, analysis, and optimization of flight vehicles.</p>
+    <div class="links">
+      <a class="btn primary" href="https://adamrushdy1.github.io/Adam Rushdy Resume.pdf">Download resume (PDF)</a>
+      <a class="btn" href="mailto:adrushdy@gmail.com">adrushdy@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/adamrushdy">LinkedIn</a>
+      <a class="btn" href="https://github.com/AdamRushdy1">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title">Featured projects</h2>
+
+    <!-- Fixed-wing UAV -->
+    <article class="project">
+      <img class="hero-img" src="images/plane_in_sky.PNG" alt="Fixed-wing UAV on the ground before maiden flight">
+      <p class="meta">Mar - Jun 2026</p>
+      <h3>Fixed-Wing UAV</h3>
+      <p class="summary prose">Designed, analyzed, and fabricated a 1.3 m fixed-wing aircraft from scratch, from airfoil selection through maiden flight.</p>
+      <div class="stats">
+        <div class="stat"><b>1.3 m</b><span>Wingspan</span></div>
+        <div class="stat"><b>1.8 kg</b><span>All-up weight</span></div>
+        <div class="stat"><b>15 km</b><span>Range</span></div>
+        <div class="stat"><b>25 m/s</b><span>Cruise speed</span></div>
+      </div>
+      <ul class="tags"><li>SolidWorks</li><li>XFLR5</li><li>XFOIL</li><li>Carbon-fiber layup</li><li>3D printing</li><li>Raspberry Pi</li></ul>
+      <div class="prose">
+        <h4>What I did</h4>
+        <p>Selected airfoils in XFOIL and sized the wing geometry for cruise performance at around 25 m/s. Used a NACA 2415 for the main wing for its forgiving stall characteristics and tolerance of surface imperfections. Ran a full stability analysis in XFLR5, iterating on CG, tail moment arm, and geometry to hit a 6.67% static margin. Designed the wing structure for a 6g load factor and used finite element analysis to confirm structural integrity, finding a maximum tip deflection of about 12.1 mm. The wing uses a carbon-fiber skin over 3D-printed internal ribs and spars, supported by carbon-fiber rods that improve resistance to torsion and bending while giving a consistent aerodynamic surface.</p>
+        <p>Built a parallel foam-board testbed to validate the flight controller configuration before maiden flight, which caught 4 configuration issues before they became airborne problems. Actual weight came in at 1.8 kg versus 1.5 kg predicted, with the mass growth attributed mainly to composite skin thickness and 3D-print infill uncertainty. Implemented ArduPilot on an F405 flight controller for data logging, added stability, and an extra safety layer. Validated the design (loading, cruise speed, stability) with the maiden flight and flight controller log data.</p>
+      </div>
+      <div class="gallery">
+        <a href="images/XFLR5View.png"><img loading="lazy" src="images/XFLR5View.png" alt="Internal structure"></a>
+        <a href="images/Plane Assembly.png"><img loading="lazy" src="images/Plane Assembly.png" alt="CAD assembly"></a>
+        <a href="images/wingFEA.png"><img loading="lazy" src="images/wingFEA.png" alt="Wing FEA plot"></a>
+        <a href="images/plane.jpg"><img loading="lazy" src="images/plane.jpg" alt="Finished plane"></a>
+        <a href="images/flightpath.gif"><img loading="lazy" src="images/flightpath.gif" alt="Flight path animation"></a>
+      </div>
+    </article>
+
+    <!-- High-speed UAV wing + spoiler CFD -->
+    <article class="project">
+      <img class="hero-img" src="images/makoCFDanimation.gif" alt="ANSYS Fluent velocity pathlines">
+      <p class="meta">Aug 2026</p>
+      <h3>High-Speed UAV Wing Design &amp; Spoiler CFD</h3>
+      <p class="summary prose">Designed a 90 m/s UAV wing planform in XFLR5, then used ANSYS Fluent CFD to optimize the airframe and find the best spoiler deployment angle for landing deceleration.</p>
+      <ul class="tags"><li>ANSYS Fluent</li><li>XFLR5</li><li>CFD</li><li>Aerodynamics</li><li>Wing design</li></ul>
+      <div class="prose">
+        <h4>What I did</h4>
+        <p>Designed the wing planform in XFLR5 and analyzed how taper and twist affect drag and lift distribution, iterating through many geometries to reach the final design. I then built ANSYS Fluent CFD models of the aircraft at a range of spoiler deflections, collecting drag and lift data at each angle to find the best landing configuration. The animations show pathlines and the velocity gradient across spoiler angles.</p>
+        <p>A taper ratio of 0.7 provided balance between drag reduction, wing efficiency gains, and tip stall risk. Splitting taper between mostly trailing edge and some leading edge kept the quarter-chord line straight and eliminates sweep. Tip stall was mitigated with aerodynamic twist. The root airfoil with 1.2% camber scales linearly to a symmetric version of itself at the tip.</p>
+      </div>
+      <div class="gallery contain">
+        <a href="images/uav_cad.png"><img loading="lazy" src="images/makoCad.png" alt="CAD model of the UAV with spoilers on the wings"></a>
+        <a href="images/uav_cfd_surface.png"><img loading="lazy" src="images/spoilerAnimation.gif" alt="CFD spoiler velocity contours"></a>
+      </div>
+    </article>
+
+    <!-- INS -->
+    <article class="project">
+      <img class="hero-img" src="images/INS.jpg" alt="INS hardware: ESP-32, IMU, GPS and magnetometer">
+      <p class="meta">June - July 2026</p>
+      <h3>9-State Inertial Navigation System</h3>
+      <p class="summary prose">An ESP-32, IMU, GPS and magnetometer fused with complementary and Kalman filters for 6-DOF state estimation at 40 Hz, benchmarked against flight controller logs.</p>
+      <ul class="tags"><li>Python</li><li>Signal filtering</li><li>ESP-32</li><li>Sensor fusion</li></ul>
+      <div class="prose">
+        <h4>What I did</h4>
+        <p>A 9-state INS estimating position (x, y, z), velocity (x, y, z), and attitude (roll, pitch, yaw) from fused sensor data. The complementary filter handles fast attitude estimation from the IMU and magnetometer, while the Kalman filter fuses GPS and IMU streams for position and velocity.</p>
+        <p>I built the filter from first principles rather than using a library, so I could understand every failure mode and iterate toward more precise estimates. I validated the system on live data streams and then benchmarked every output against a trusted ArduPilot flight controller log. Re-tuning the Kalman filter noise covariance matrices fixed a position attenuation issue and improved estimation by about 62%. The final root mean square position error was 4.9 m, meeting the under-5 m goal, validated against the ArduPilot EKF position log.</p>
+        <a class="repo" href="https://github.com/AdamRushdy1/INS-project">View on GitHub</a>
+      </div>
+      <div class="gallery">
+        <a href="images/attitudeDemo.gif"><img loading="lazy" src="images/attitudeDemo.gif" alt="Attitude estimation animation"></a>
+        <a href="images/stateCompPlots.png"><img loading="lazy" src="images/stateCompPlots.png" alt="State comparison plots against the flight controller"></a>
+      </div>
+    </article>
+
+    <!-- eVTOL -->
+    <article class="project">
+      <img class="hero-img" src="images/PART Plane Assembly.png" alt="PART eVTOL plane assembly">
+      <p class="meta">Sep 2025 - May 2026</p>
+      <h3>eVTOL Airframe - Purdue Aerial Robotics Team</h3>
+      <p class="summary prose">Wing structure and tail assembly design and fabrication for a team eVTOL aircraft with composite construction.</p>
+      <ul class="tags"><li>SolidWorks</li><li>Fusion 360 CAM</li><li>MATLAB</li><li>CNC milling</li><li>Carbon-fiber layup</li></ul>
+      <div class="prose">
+        <h4>My contributions</h4>
+        <p>Designed wing structure and tail assembly components in SolidWorks with modularity in mind. Developed CAM toolpaths in Fusion 360 to CNC machine 2 precision carbon-fiber layup molds within a 2-hour manufacturing window.</p>
+        <p>Developed a MATLAB optimization that finds the rib spacing minimizing structural weight while preventing panel buckling, by analyzing stresses between internal ribs along the span. Fabricated 2 composite wing assemblies using carbon-fiber layup over laser-cut internal structures.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="more" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="section-title">Additional projects</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Heat Exchanger Performance Testing</h3>
+        <p class="meta">Xchanger Internship · Summer 2026</p>
+        <p>Ran velocity traversals across 9 flow conditions and found the pressure-drop model underestimated air-to-air heat exchanger units by about 2.5x. This enabled recalibration with correction factors, giving a validated safety margin for quoting new units.</p>
+        <ul class="tags"><li>Experimental</li><li>Data analysis</li><li>Fluid mechanics</li></ul>
+      </article>
+      <article class="card">
+        <h3>Air Racing Aircraft Design</h3>
+        <p class="meta">Intro to Aero Design (AAE 251) · Fall 2025 · Team</p>
+        <p>Created a conceptual design of a single-engine prop aircraft for the National Championship Air Races Unlimited Class. The process covered mission requirements, research on similar designs, sizing, wing and tail geometry, engine performance, and aircraft performance, using MATLAB scripts written by the team.</p>
+        <ul class="tags"><li>Aircraft design</li><li>MATLAB</li><li>Analysis</li></ul>
+      </article>
+      <article class="card">
+        <h3>Arduino Curriculum - STEP</h3>
+        <p class="meta">Purdue STEP Internship · Summer 2025 · Team</p>
+        <p>Designed and delivered a modular Arduino programming curriculum to 320 prospective engineers, teaching foundational programming skills from zero experience.</p>
+        <ul class="tags"><li>Arduino</li><li>C++</li><li>Curriculum design</li></ul>
+      </article>
+      <article class="card">
+        <h3>Autonomous Rover - Mars Terrain</h3>
+        <p class="meta">Purdue ENGR 161 · Fall 2024 · Team</p>
+        <p>LEGO and Raspberry Pi rover that navigates terrain and obstacles, follows a line, and deposits cargo at a location found through magnetic beacon localization.</p>
+        <ul class="tags"><li>Python</li><li>Raspberry Pi</li><li>Sensor fusion</li><li>Autonomy</li></ul>
+      </article>
+      <article class="card">
+        <h3>Disaster Relief Delivery Robot</h3>
+        <p class="meta">Purdue ENGR 162 · Spring 2025 · Team</p>
+        <p>Maze-navigating robot with real-time path mapping, IR and magnetic obstacle avoidance, and autonomous cargo delivery with no pre-loaded map.</p>
+        <ul class="tags"><li>Python</li><li>Raspberry Pi</li><li>Path mapping</li><li>Obstacle avoidance</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>CAD &amp; analysis</h3>
+        <ul class="tags"><li>SolidWorks</li><li>Fusion 360</li><li>NX / Teamcenter</li><li>XFLR5</li><li>XFOIL</li><li>ANSYS Fluent</li><li>Simulink</li></ul>
+      </div>
+      <div>
+        <h3>Programming</h3>
+        <ul class="tags"><li>Python</li><li>MATLAB</li><li>C / C++</li><li>Java</li><li>Arduino</li><li>Git / GitHub</li></ul>
+      </div>
+      <div>
+        <h3>Fabrication</h3>
+        <ul class="tags"><li>Carbon-fiber layup</li><li>3D printing (FDM)</li><li>CNC milling</li><li>Laser cutting</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Adam Rushdy · Purdue AAE · <a href="mailto:adrushdy@gmail.com">adrushdy@gmail.com</a> · Updated 12/15/2026</div>
+</footer>
+
+</body>
+</html>
